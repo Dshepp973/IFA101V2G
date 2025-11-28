@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Journey of Orí – Cosmic Reflection Game (4D Build)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Journey of Orí is an Ifá-inspired reflection game for healing, clarity, and youth empowerment. Reflection, not divination."
+  />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Lexend:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="cosmic-bg" id="cosmic-bg">
+    <!-- Floating Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+
+    <!-- Sacred Geometry Layers -->
+    <div class="geometry geometry-1"></div>
+    <div class="geometry geometry-2"></div>
+    <div class="geometry geometry-3"></div>
+
+    <main class="journey-shell">
+      <header class="journey-header">
+        <div class="brand-tag">
+          <span>V2G Multimedia × GVI × The Invenity Cosmic</span>
+        </div>
+        <h1>Journey of Orí</h1>
+        <p class="subtitle">
+          Ifá-inspired <span>reflection game</span> for healing, clarity, and cosmic self-awareness.
+        </p>
+        <p class="disclaimer">
+          This is a <strong>mirror</strong>, not a prediction. Orí is sovereign. Always listen to your own inner wisdom.
+        </p>
+
+        <div class="audio-toggle-wrap">
+          <button id="audio-toggle" class="ghost-button" type="button">
+            🔊 Cosmic Ambience: Off
+          </button>
+          <small class="audio-note">
+            (Optional) Add your own <code>cosmic-ambience.mp3</code> file next to this game to enable subtle background sound.
+          </small>
+          <audio id="cosmic-audio" src="cosmic-ambience.mp3" loop></audio>
+        </div>
+      </header>
+
+      <section class="stepper" aria-label="Journey steps">
+        <div class="step-node step-active" data-step="1">
+          <span class="step-number">1</span>
+          <span class="step-label">Choose Season</span>
+        </div>
+        <div class="step-node" data-step="2">
+          <span class="step-number">2</span>
+          <span class="step-label">Choose Challenge</span>
+        </div>
+        <div class="step-node" data-step="3">
+          <span class="step-number">3</span>
+          <span class="step-label">Reveal Pattern</span>
+        </div>
+        <div class="step-node" data-step="4">
+          <span class="step-number">4</span>
+          <span class="step-label">Reflection Output</span>
+        </div>
+      </section>
+
+      <section class="panel-wrapper">
+        <!-- STEP 1 -->
+        <section class="step-panel step-panel-active" id="step-1" aria-labelledby="step-1-title">
+          <h2 id="step-1-title">Step 1 · Choose Your Season</h2>
+          <p class="step-intro">
+            Which area of your life is speaking the loudest right now? This sets the <span>season</span> for today&apos;s journey.
+          </p>
+          <div id="season-options" class="option-grid" aria-label="Season options"></div>
+          <div class="panel-actions">
+            <button type="button" class="primary-button" id="to-step-2" disabled>
+              Next: Choose Challenge
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="step-panel" id="step-2" aria-labelledby="step-2-title">
+          <h2 id="step-2-title">Step 2 · Name the Challenge</h2>
+          <p class="step-intro">
+            What energy feels most present around this season? There is no right or wrong answer.
+          </p>
+          <div id="challenge-options" class="option-grid" aria-label="Challenge options"></div>
+          <div class="panel-actions">
+            <button type="button" class="ghost-button" data-back="1">
+              ⬅ Back: Season
+            </button>
+            <button type="button" class="primary-button" id="to-step-3" disabled>
+              Next: Reveal Pattern
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="step-panel" id="step-3" aria-labelledby="step-3-title">
+          <h2 id="step-3-title">Step 3 · Reveal the Forces Around You</h2>
+          <p class="step-intro">
+            We now listen for the <span>Forces</span> moving through this moment. This is still reflection, not fate.
+          </p>
+          <div class="pattern-preview" id="pattern-preview">
+            <p class="placeholder">
+              When you are ready, breathe in slowly and click <strong>Reveal Pattern</strong>.
+            </p>
+          </div>
+          <div class="panel-actions">
+            <button type="button" class="ghost-button" data-back="2">
+              ⬅ Back: Challenge
+            </button>
+            <button type="button" class="primary-button" id="reveal-pattern">
+              ✨ Reveal Pattern
+            </button>
+            <button type="button" class="secondary-button" id="to-step-4" disabled>
+              Next: Reflection Output
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP 4 -->
+        <section class="step-panel" id="step-4" aria-labelledby="step-4-title">
+          <h2 id="step-4-title">Step 4 · Reflection from Orí</h2>
+          <p class="step-intro">
+            Read this slowly. Keep what resonates. Release what does not. You are always free.
+          </p>
+
+          <div class="forces-summary" id="forces-summary"></div>
+
+          <div class="reflection-grid">
+            <article class="reflection-card">
+              <h3>Pattern · What is moving here?</h3>
+              <p id="out-pattern" class="reflection-text"></p>
+            </article>
+            <article class="reflection-card">
+              <h3>Warning · If this is ignored…</h3>
+              <p id="out-warning" class="reflection-text"></p>
+            </article>
+            <article class="reflection-card">
+              <h3>Invitation · What Orí is whispering</h3>
+              <p id="out-invitation" class="reflection-text"></p>
+            </article>
+            <article class="reflection-card">
+              <h3>Action · One step this week</h3>
+              <p id="out-action" class="reflection-text"></p>
+            </article>
+            <article class="reflection-card full-span">
+              <h3>Question for Orí</h3>
+              <p id="out-question" class="reflection-text"></p>
+            </article>
+          </div>
+
+          <div class="panel-actions">
+            <button type="button" class="primary-button" id="restart-journey">
+              Begin Another Journey
+            </button>
+          </div>
+
+          <footer class="ifa-footer">
+            <p>
+              Everything and everyone is a teacher — especially the mistakes.<br />
+              There is no finish line; the instruction never stops.<br />
+              Each misstep reveals the next rhythm to refine. Listen, document, adjust, and give thanks.
+            </p>
+          </footer>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
