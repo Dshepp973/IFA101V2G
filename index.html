@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Journey of Orí – A Cosmic Reflection Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="cosmic-layer">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="badge">Ifá-Inspired • Reflection Game</div>
+        <h1>Journey of Orí</h1>
+        <p>
+          A replayable, Ifá-informed reflection game about patterns, choices, and alignment.
+          No divination. No secrets. Just story, strategy, and your inner compass.
+        </p>
+        <div class="hero-actions">
+          <button id="startBtn" class="btn-primary">Begin a New Journey</button>
+          <button id="howBtn" class="btn-ghost">How it Works</button>
+        </div>
+      </div>
+      <div class="hero-oracle">
+        <div class="oracle-ring">
+          <div class="oracle-core"></div>
+          <div class="oracle-dot"></div>
+          <div class="oracle-dot"></div>
+          <div class="oracle-dot"></div>
+        </div>
+        <div class="oracle-caption">
+          Each round, Orí meets a season of life, a challenge, and two moving forces. Your choices shape the path.
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="game" class="game hidden">
+      <div class="step-indicator">
+        <div class="step-dot active" data-step="1">1</div>
+        <div class="step-line"></div>
+        <div class="step-dot" data-step="2">2</div>
+        <div class="step-line"></div>
+        <div class="step-dot" data-step="3">3</div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="panel" data-panel="1">
+        <h2>Step 1 · Choose Your Current Season</h2>
+        <p class="panel-intro">
+          Where is the main pressure, focus, or movement in your life <span class="hint">(right now)</span>?
+        </p>
+        <div class="card-grid" id="seasonGrid">
+          <!-- cards injected by JS -->
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="panel hidden" data-panel="2">
+        <h2>Step 2 · Name the Challenge</h2>
+        <p class="panel-intro">
+          What kind of weight is Orí carrying in this season? Choose the one that feels closest.
+        </p>
+        <div class="card-grid" id="challengeGrid">
+          <!-- cards injected by JS -->
+        </div>
+        <button class="btn-ghost back-btn" data-back="1">← Back to Season</button>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="panel hidden" data-panel="3">
+        <h2>Step 3 · Read the Pattern & Respond</h2>
+        <p class="panel-intro">
+          Two forces begin to move around your Orí. Read the pattern, receive the warning, and choose a response.
+        </p>
+        <div id="resultContainer" class="result-container">
+          <!-- result injected by JS -->
+        </div>
+        <div class="result-actions">
+          <button class="btn-primary" id="playAgainBtn">Journey Again</button>
+          <button class="btn-ghost" data-back="2">← Adjust Challenge</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="howModal">
+    <div class="modal">
+      <button class="modal-close" id="closeHow">Close</button>
+      <h2>How This Game Works</h2>
+      <p>
+        <strong>Journey of Orí</strong> is an Ifá-inspired reflection game. It does <em>not</em> perform divination
+        or reveal any secret practice. Instead, it plays with patterns:
+      </p>
+      <ul>
+        <li>You choose a <strong>season of life</strong> you are in.</li>
+        <li>You choose a <strong>challenge</strong> that feels close.</li>
+        <li>The game draws two <strong>forces in motion</strong> around your Orí.</li>
+        <li>Together, they generate a pattern, warning, invitation, and suggested actions.</li>
+      </ul>
+      <p>
+        Use each round as a mirror, journal prompt, or conversation starter. If something doesn’t resonate,
+        you are free to release it. Orí remains your first and final guide.
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 • Journey of Orí • A V2G-style cosmic study toy. No divination, just reflection. Àṣẹ.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
